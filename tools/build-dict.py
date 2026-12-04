@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Build game/js/dictionary.js from the bundled word list.
+"""Build game/js/dictionary.js from the word list.
 
 Source: dwyl/english-words words_alpha.txt, filtered to 3-8 letters, a-z only
-(148,736 words). The filtered list is committed at game/data/words.txt so the
-build is fully offline and reproducible; this script just re-embeds it.
+(148,736 words). game/data/words.txt is a local, gitignored build input — it
+is NOT committed to the repo (the game at runtime reads the embedded list in
+game/js/dictionary.js, not words.txt); this script just re-embeds it.
+
+To regenerate: fetch words_alpha.txt, save it as game/data/words.txt, then
+run this script.
 
 Tray seed words come from data/answers.txt (2,315 common 5-letter words,
 the Wordle answer list) — they guarantee the tray always contains real,
