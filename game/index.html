@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Typesetter's Jam — a Victorian letterpress word game</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="page" id="app">
+  <header class="masthead">
+    <div class="brand">
+      <div class="brand-kicker">THE DAILY TYPE &nbsp;·&nbsp; EST. 1897 &nbsp;·&nbsp; PRICE ONE PENNY</div>
+      <h1>TYPESETTER&rsquo;S JAM</h1>
+      <div class="brand-sub">A Victorian letterpress word game — set the type, pull the lever, mind the pressure</div>
+    </div>
+    <div class="hud">
+      <div class="hud-box"><span class="hud-lbl">EDITION</span><span id="hud-edition" class="hud-val">MORNING</span></div>
+      <div class="hud-box"><span class="hud-lbl">SCORE</span><span id="hud-score" class="hud-val">0</span></div>
+      <div class="hud-box wide"><span class="hud-lbl">TARGET&nbsp;<b id="hud-target">150</b>&nbsp;PTS</span><div class="target-bar"><div id="target-fill"></div></div></div>
+      <div class="hud-box"><span class="hud-lbl">PRESS JAMS</span><span id="hud-jams" class="hud-val">○○○</span></div>
+    </div>
+  </header>
+
+  <div class="rules">
+    <b>HOW TO PLAY:</b> Click letter tiles to set them in the composing stick (3–8 letters).
+    <b>Pull the lever</b> to print a real word onto the newspaper. If any letter matches the
+    row above in the <b>same column</b>, the whole word scores <b>2&times; SHARED TYPE</b>. Every print raises the
+    <b>pressure</b> — hit 100% and the press <b>JAMS</b>. Fill the front page to finish the edition.
+    Three editions make a day; three jams end it.
+  </div>
+
+  <main class="board">
+    <section class="col tray-col">
+      <h2>BRASS CHUTES <span class="h2-sub">— letter tray</span></h2>
+      <div class="chutes" aria-hidden="true"><div class="chute"></div><div class="chute"></div><div class="chute"></div></div>
+      <div class="tray" id="tray"></div>
+      <div class="scorebook">
+        <h3>SCOREBOOK</h3>
+        <ol id="word-list"></ol>
+        <div class="scorebook-empty" id="word-list-empty">No words printed yet.</div>
+        <div class="best" id="best-word"></div>
+      </div>
+    </section>
+
+    <section class="col press-col">
+      <h2>COMPOSING STICK <span class="h2-sub">— 8 slots</span></h2>
+      <div class="stick" id="stick"></div>
+      <div class="preview idle" id="preview">Set letters in the stick to spell a word — 3 to 8 letters.</div>
+      <div class="lever-row">
+        <button id="btn-print" class="lever" disabled>PULL THE LEVER<br><span>PRINT</span></button>
+        <div class="side-btns">
+          <button id="btn-clear" class="mini-btn">CLEAR STICK</button>
+          <button id="btn-feed" class="mini-btn">FEED +3 LETTERS <span class="cost">+5 pressure</span></button>
+          <button id="btn-vent" class="mini-btn"><span id="btn-vent-label">COOL DOWN (2 left)</span> <span class="cost">−30 pressure · −15 pts</span></button>
+        </div>
+      </div>
+      <div class="gauge-box">
+        <h2>PRESSURE GAUGE</h2>
+        <svg id="gauge" viewBox="0 0 300 170" role="img" aria-label="Pressure gauge"></svg>
+        <div class="gauge-read" id="gauge-read">0%</div>
+        <div class="gauge-warn ok" id="gauge-warn">Pressure steady. Keep printing.</div>
+      </div>
+      <div class="toast" id="toast"></div>
+    </section>
+
+    <section class="col paper-col">
+      <div class="newspaper" id="paper">
+        <div class="paper-mast">
+          <div class="paper-name">THE DAILY TYPE</div>
+          <div class="paper-meta"><span id="paper-edition">MORNING EDITION</span> &nbsp;·&nbsp; <span id="paper-date"></span> &nbsp;·&nbsp; <span id="paper-rows">0 / 5 rows</span></div>
+        </div>
+        <div class="paper-rows" id="paper-rows-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Typesetter&rsquo;s Jam — an original word game. The whole dictionary rides along in the page; no network needed, no account, no ads. Built for the make.fun &ldquo;Build a Word Game People Want to Play&rdquo; bounty.</footer>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="overlay-card" id="overlay-card"></div>
+  </div>
+</div>
+<script src="js/dictionary.js"></script>
+<script src="js/letters.js"></script>
+<script src="js/gauge.js"></script>
+<script src="js/editions.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/render.js"></script>
+<script src="js/input.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
